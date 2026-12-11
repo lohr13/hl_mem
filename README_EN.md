@@ -105,15 +105,18 @@ See the [MCP guide](docs/mcp.md) for Codex, Claude Code, Claude Desktop, and Cur
 
 ### Hermes
 
-After the HL-Mem service is healthy, install or upgrade the Hermes plugin:
+After the HL-Mem service is healthy, install or upgrade the Hermes plugin from this source checkout:
 
 ```bash
-hl-mem hermes install --hermes-home <HERMES_HOME>
-hl-mem hermes upgrade --hermes-home <HERMES_HOME>
+uv run hl-mem hermes install --hermes-home <HERMES_HOME>
+uv run hl-mem hermes upgrade --hermes-home <HERMES_HOME>
 ```
 
-The plugin reads configuration from the Hermes root. Restart Hermes processes that already loaded the plugin after an
-install or upgrade. See the [architecture](docs/architecture.md) for integration boundaries.
+The published HL-Mem 1.1.7 wheel contains the older plugin manifest. Use the source checkout commands above to deploy
+the manifest with its dependency declaration. For Hermes PM-managed installations, set `memory.provider` to `hl_mem`,
+run `hermes pm install`, and restart Hermes processes that already loaded the plugin. Keep separate plugin backups
+outside `plugins/` so Hermes discovers a single copy. The plugin reads configuration from the Hermes root. See the
+[architecture](docs/architecture.md) for integration boundaries.
 
 ### Optional sqlite-vec
 

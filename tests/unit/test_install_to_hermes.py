@@ -1,9 +1,11 @@
 """Hermes 插件安装脚本的单元测试。"""
 
+import json
 from pathlib import Path
 
 import pytest
 
+from hl_mem import __version__
 from hl_mem.adapters.hermes.deployment import PLUGIN_FILES, PLUGIN_SOURCE_DIR
 from hl_mem.cli import main as cli_main
 from scripts import install_to_hermes
@@ -12,6 +14,14 @@ from scripts import install_to_hermes
 def _assert_installed_plugin_matches_package(target: Path) -> None:
     for name in PLUGIN_FILES:
         assert (target / name).read_bytes() == (PLUGIN_SOURCE_DIR / name).read_bytes()
+
+
+def test_deployed_manifest_declares_package_for_hermes_pm(tmp_path: Path) -> None:
+    """Hermes 重建 Python 环境时必须能从插件清单解析出 HL-Mem。"""
+    cli_main(["hermes", "install", "--hermes-home", str(tmp_path)])
+    manifest = (tmp_path / "plugins" / "hl_mem" / "plugin.yaml").read_text(encoding="utf-8")
+    declaration = next(line for line in manifest.splitlines() if line.startswith("pip_dependencies:"))
+    assert f"hl-mem=={__version__}" in json.loads(declaration.partition(":")[2])
 
 
 def test_main_prints_start_and_success_messages(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

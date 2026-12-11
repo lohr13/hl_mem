@@ -102,14 +102,17 @@ Codex、Claude Code、Claude Desktop 和 Cursor 的连接示例见 [MCP 使用�
 
 ### Hermes
 
-HL-Mem 服务健康后，可安装或升级 Hermes 插件：
+HL-Mem 服务健康后，从当前源码检出目录安装或升级 Hermes 插件：
 
 ```bash
-hl-mem hermes install --hermes-home <HERMES_HOME>
-hl-mem hermes upgrade --hermes-home <HERMES_HOME>
+uv run hl-mem hermes install --hermes-home <HERMES_HOME>
+uv run hl-mem hermes upgrade --hermes-home <HERMES_HOME>
 ```
 
-插件固定从 Hermes 根目录读取配置；安装或升级后需重启已加载插件的 Hermes 进程。集成边界见
+已发布的 HL-Mem 1.1.7 wheel 包含旧的插件清单。使用上面的源码命令部署含有依赖声明的清单。
+对于由 Hermes PM 管理的安装，将 `memory.provider` 设置为 `hl_mem`，运行 `hermes pm install`，
+再重启已加载插件的 Hermes 进程。将旧插件的独立备份移到 `plugins/` 目录外，避免 Hermes 发现同名副本。
+插件从 Hermes 根目录读取配置。集成边界见
 [架构文档](docs/architecture.md)。
 
 ### 可选 sqlite-vec

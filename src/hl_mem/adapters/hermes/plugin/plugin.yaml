@@ -1,7 +1,7 @@
 name: hl_mem
 version: 2.1.0
 description: 'hl_mem local-first memory with Experience channel'
-pip_dependencies: []
+pip_dependencies: ["hl-mem==1.1.7"]
 requires_env: []
 hooks:
   - sync_turn
